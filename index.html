@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Prisma A1 - درس اول | پورتال جامع آموزش اسپانیایی</title>
+    <style>
+        /* --- تعریف متغیرهای رنگی برای دو حالت لایت و دارک --- */
+        :root {
+            --bg-body: #f4f7f6;
+            --bg-container: #ffffff;
+            --bg-card: #fdfdfb;
+            --bg-card-nested: #f4f6f0;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --primary: #2b5e2b;
+            --primary-light: #eef4e6;
+            --accent: #e67e22;
+            --accent-bg: #fdf2e9;
+            --border-color: #cbd5e1;
+            --spanish-bg: #fff0e0;
+            --spanish-text: #b43b0c;
+            --persian-text: #1e4620;
+            --table-header-bg: #d9e6c3;
+            --table-header-text: #2c4b2c;
+            --exercise-bg: #e1f0e1;
+            --exercise-border: #6b8c42;
+            --header-bg: rgba(255, 255, 255, 0.85);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 25px rgba(0,0,0,0.05);
+            --shadow-lg: 0 20px 40px rgba(0,30,0,0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-container: #1e293b;
+            --bg-card: #334155;
+            --bg-card-nested: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #4ade80;
+            --primary-light: #14532d;
+            --accent: #f97316;
+            --accent-bg: #431407;
+            --border-color: #475569;
+            --spanish-bg: #431407;
+            --spanish-text: #ffedd5;
+            --persian-text: #86efac;
+            --table-header-bg: #334155;
+            --table-header-text: #f8fafc;
+            --exercise-bg: #14532d;
+            --exercise-border: #4ade80;
+            --header-bg: rgba(30, 41, 59, 0.85);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.2);
+            --shadow-md: 0 10px 25px rgba(0,0,0,0.3);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* --- ریست و تنظیمات پایه --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-top: 80px; /* فضای لازم برای هدر استیکی */
+        }
+
+        /* --- هدر مدرن و هوشمند (استیکی) --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 75px;
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        /* بخش لوگو */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-placeholder {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #2b5e2b, #e67e22);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to left, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* بخش کنترل‌ها (منو و تم چنجر) */
+        .controls-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* سلکتور درس‌ها (منوی آینده) */
+        .lesson-selector {
+            position: relative;
+        }
+
+        .lesson-select {
+            background: var(--bg-container);
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+            padding: 8px 16px 8px 36px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .lesson-selector::after {
+            content: "▼";
+            font-size: 0.7rem;
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .lesson-select:focus {
+            border-color: var(--accent);
+        }
+
+        /* دکمه سوئیچ تم */
+        .theme-toggle-btn {
+            background: var(--bg-container);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* --- ساختار اصلی محتوا --- */
+        .main-layout {
+            max-width: 1400px;
+            margin: 20px auto 60px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 32px;
+        }
+
+        /* سایدیار ناوبری سریع در درس */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: calc(100vh - 140px);
+            overflow-y: auto;
+            background: var(--bg-container);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .sidebar h4 {
+            font-size: 1rem;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-item {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 10px 14px;
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* کنتاینر اصلی محتوا */
+        .content-container {
+            background: var(--bg-container);
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        /* --- تایپوگرافی و المان‌های داخلی --- */
+        .hero-section {
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .subtitle-bar {
+            background: var(--accent-bg);
+            color: var(--text-main);
+            padding: 12px 20px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border-right: 5px solid var(--accent);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 8px;
+            scroll-margin-top: 90px; /* جلوگیری از رفتن زیر هدر استیکی هنگام اسکرول */
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin: 24px 0 14px;
+            color: var(--text-main);
+            background: var(--primary-light);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .card p {
+            margin-bottom: 18px;
+            line-height: 1.8;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 24px 0;
+        }
+
+        /* استایل اختصاصی متون اسپانیایی */
+        .spanish {
+            font-family: 'Cambria', 'Georgia', 'Lora', serif;
+            font-weight: 600;
+            color: var(--spanish-text);
+            direction: ltr;
+            display: inline-block;
+            background: var(--spanish-bg);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            margin: 2px 0;
+        }
+
+        .persian {
+            color: var(--persian-text);
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        /* جداول مدرن */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: right;
+            vertical-align: top;
+            border-bottom: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        th:last-child, td:last-child {
+            border-left: none;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        th {
+            background: var(--table-header-bg);
+            color: var(--table-header-text);
+            font-weight: 700;
+        }
+
+        /* بخش کلمات کلیدی واژگان */
+        .vocab-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .vocab-item {
+            background: var(--bg-card-nested);
+            padding: 8px 16px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 140px;
+        }
+
+        .vocab-item .sp-word {
+            font-family: serif;
+            font-weight: 700;
+            color: var(--spanish-text);
+            direction: ltr;
+            text-align: left;
+        }
+
+        .vocab-item .fa-word {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* باکس پاسخ تمرین‌ها */
+        .exercise-answer {
+            background: var(--exercise-bg);
+            border-right: 6px solid var(--exercise-border);
+            padding: 18px;
+            margin: 14px 0;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* بخش دیالوگ‌های کلاسی */
+        .dialogue-box {
+            background: var(--bg-card-nested);
+            border-radius: 18px;
+            padding: 20px;
+            margin: 16px 0;
+            border: 1px dashed var(--border-color);
+        }
+
+        .dialogue-line {
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dialogue-line:last-child {
+            margin-bottom: 0;
+        }
+
+        /* فوتر */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            font-size: 0.75rem;
+            border-radius: 30px;
+            padding: 4px 12px;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        /* --- طراحی واکنش‌گرا (Responsive) --- */
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none; /* مخفی کردن سایدبار ناوبری در تبلت و موبایل */
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 140px;
+            }
+            .header-container {
+                flex-direction: column;
+                justify-content: center;
+                gap: 12px;
+                padding: 12px;
+            }
+            header {
+                height: auto;
+                padding-bottom: 12px;
+            }
+            .content-container {
+                padding: 20px;
+                border-radius: 24px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هدر استیکی همراه با منو، جایگاه لوگو و تم سوییچر -->
+    <header>
+        <div class="header-container">
+            <!-- جایگاه لوگو اختصاصی شما -->
+            <div class="logo-area">
+                <div class="logo-placeholder">P</div>
+                <div class="logo-text">PRISMA PORTAL</div>
+            </div>
+
+            <!-- منوی جابجایی بین درس‌ها و مدیریت تم علمی -->
+            <div class="controls-area">
+                <div class="lesson-selector">
+                    <select class="lesson-select" onchange="location.hash = this.value;">
+                        <option value="#unidad-1">Unidad 1 (درس اول - فعلی)</option>
+                        <option value="#" disabled>Unidad 2 (بزودی در آپدیت بعدی)</option>
+                        <option value="#" disabled>Unidad 3 (بزودی در آپدیت بعدی)</option>
+                    </select>
+                </div>
+                <button class="theme-toggle-btn" id="themeToggle" title="تغییر حالت شب/روز">🌓</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ساختار اصلی صفحه همراه با ناوبری سریع در درس -->
+    <div class="main-layout">
+        
+        <!-- سایدبار ناوبری هوشمند برای دسترسی سریع به بخش‌های درس -->
+        <aside class="sidebar">
+            <h4>فهرست بخش‌های درس</h4>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item"><a href="#section-1" class="sidebar-link">۱. ترجمه روان درس</a></li>
+                <li class="sidebar-item"><a href="#section-2" class="sidebar-link">۲. پاسخ تمرین‌های کتاب</a></li>
+                <li class="sidebar-item"><a href="#section-3" class="sidebar-link">۳. خلاصه و واژگان کلیدی</a></li>
+                <li class="sidebar-item"><a href="#section-4" class="sidebar-link">۴. تمرینات اضافی تثبیت</a></li>
+                <li class="sidebar-item"><a href="#section-5" class="sidebar-link">۵. دیالوگ‌های کلاسی</a></li>
+                <li class="sidebar-item"><a href="#section-6" class="sidebar-link">۶. دستور زبان کامل</a></li>
+                <li class="sidebar-item"><a href="#section-7" class="sidebar-link">۷. خودارزیابی Reflexión</a></li>
+            </ul>
+        </aside>
+
+        <!-- بخش محتوای آموزشی درس -->
+        <main class="content-container" id="unidad-1">
+            <div class="hero-section">
+                <h1>📘 Prisma A1 - درس اول (Unidad 0 / 1) <span class="badge">Saludos, presentaciones y origen</span></h1>
+                <div class="subtitle-bar">✅ ترجمه روان درس | پاسخ تمرین‌های کتاب | خلاصه واژگان | تمرین اضافی | دیالوگ کلاسی | قواعد دستوری کامل</div>
+            </div>
+
+            <!-- ========================= بخش 1: ترجمه روان درس ========================= -->
+            <h2 id="section-1">📖 ۱. ترجمه روان درس (اسپانیایی → فارسی)</h2>
+            <div class="card">
+                <p><strong>🔹 متن اصلی صفحه ۲-۳ (Saludar y presentarse):</strong><br>
+                <span class="spanish">• ¡Hola! • ¡Buenos días! • Me llamo Ana. ¿Y tú? ¿Cómo te llamas? • Soy Vicente. • ¿Cómo se llama? • Se llama Alejandro. / Es Miriam.</span><br>
+                <span class="persian">➡ سلام! / روز بخیر! – اسم من آنا است. تو چطور؟ اسم تو چیست؟ – من ویسنته هستم. – ایشان چه نام دارند؟ – اسم او آلخاندرو است / او میریام است.</span></p>
+                
+                <p><strong>🔹 توضیح voseo و تفاوت vosotros/ustedes:</strong><br>
+                <span class="spanish">Vos te llamás Ernesto. • Vosotras os llamáis Carmen y María → Ustedes se llaman Carmen y María.</span><br>
+                <span class="persian">➡ در آرژانتین، اروگوئه و... به جای «tú» از «vos» استفاده می‌شود (مثلاً vos te llamás). در اسپانیا جمع غیررسمی vosotros/os است، در آمریکای لاتین ustedes.</span></p>
+                
+                <p><strong>🔹 فعل llamarse (Presente):</strong><br>
+                <span class="spanish">Yo me llamo, tú te llamas, él/ella se llama, nosotros nos llamamos, vosotros os llamáis, ellos se llaman.</span><br>
+                <span class="persian">➡ صرف فعل «نام داشتن / نامیده شدن»</span></p>
+                
+                <p><strong>🔹 الفبا و deletrear (صفحه ۴):</strong><br>
+                <span class="spanish">¿Cómo se escribe? Se escribe ese, i, ele, uve, i, a (Silvia).</span><br>
+                <span class="persian">➡ چطور نوشته می‌شود؟ نوشته می‌شود S, i, l, v, i, a</span></p>
+                
+                <p><strong>🔹 فعل ser برای ملیت و مبدأ (صفحه ۶-۷):</strong><br>
+                <span class="spanish">Yo soy mexicana. Tú eres catalán. Ella es de Guanajuato.</span><br>
+                <span class="persian">➡ من مکزیکی هستم. تو کاتالان هستی. او از گوآناخوآتو است.</span></p>
+                
+                <p><strong>🔹 دیالوگ‌های رسمی و غیررسمی (صفحه ۷):</strong><br>
+                <span class="spanish">Informal: Hola Inés, ¿qué tal estás? – Formal: Buenos días, ¿usted es la abuela de Marga?</span><br>
+                <span class="persian">➡ غیررسمی: سلام اینس، چطوری؟ / رسمی: روز بخیر، شما مادربزرگ مارگا هستید؟</span></p>
+            </div>
+
+            <!-- ========================= بخش 2: پاسخ تمرین‌های کتاب ========================= -->
+            <h2 id="section-2">📝 ۲. پاسخ تمرین‌های کتاب (کلید حل فعالیت‌ها)</h2>
+            <div class="card">
+                <h3>📌 تمرین صفحه ۳ (1.7.1) – کامل کردن با فعل llamarse</h3>
+                <div class="exercise-answer">
+                    <p>۱. Yo <strong>me llamo</strong> Alejandro. ✔<br>
+                    ۲. Ella <strong>se llama</strong> Marta.<br>
+                    ۳. Tú <strong>te llamas</strong> Ana.<br>
+                    ۴. Ellos <strong>se llaman</strong> Vicente y Miriam.<br>
+                    ۵. Vosotras <strong>os llamáis</strong> Alba y Martina.<br>
+                    ۶. Ustedes <strong>se llaman</strong> María y Rebeca.<br>
+                    ۷. Usted <strong>se llama</strong> Miguel.<br>
+                    ۸. Nosotros <strong>nos llamamos</strong> Adrián y Mateo.</p>
+                </div>
+
+                <h3>📌 تمرین صفحه ۶ (2) – کامل کردن با ser (es, somos, soy, sois, eres, son)</h3>
+                <div class="exercise-answer">
+                    <p>جملات نمونه (بر اساس متن کتاب):<br>
+                    - Yo <strong>soy</strong> de España. / - Tú <strong>eres</strong> estudiante. / - Él <strong>es</strong> mexicano. / - Nosotros <strong>somos</strong> amigos. / - Vosotros <strong>sois</strong> simpáticos. / - Ellos <strong>son</strong> de Colombia.</p>
+                </div>
+
+                <h3>📌 تمرین صفحه ۷ (3.1) – تکمیل usos del verbo ser</h3>
+                <div class="exercise-answer">
+                    <p>۱. Ser + <strong>nombre de persona</strong> → Soy Miriam Rubio.<br>
+                    ۲. Ser + <strong>nacionalidad/origen</strong> → Soy mexicana.<br>
+                    ۳. Ser + de + <strong>nombre del país/ciudad</strong> → Soy de Guanajuato.</p>
+                </div>
+
+                <h3>📌 تمرین صفحه ۸ – فرم‌های خطاب (completar cuadro)</h3>
+                <div class="exercise-answer">
+                    <p>[1] <strong>tú</strong> &nbsp; [2] <strong>vosotros</strong> (informal en España)<br>
+                    [3] <strong>usted</strong> &nbsp; [4] <strong>ustedes</strong> (formal o América Latina)<br>
+                    عبارات سلام غیررسمی: <strong>Hola, ¿qué tal estás? / ¿Cómo estás?</strong><br>
+                    عبارات رسمی: <strong>Buenos días, ¿cómo está usted? / Mucho gusto.</strong></p>
+                </div>
+
+                <h3>📌 تمرین صفحه ۱۰ – Preguntas de clase</h3>
+                <div class="exercise-answer">
+                    <p>[1] <strong>¿Cómo se escribe? / ¿Cómo se deletrea?</strong><br>
+                    [2] <strong>¿Cómo se dice … en español?</strong><br>
+                    [3] <strong>¿Perdón? / ¿Puede repetir, por favor?</strong><br>
+                    [4] <strong>¡Más alto, por favor!</strong><br>
+                    [5] <strong>¿Verداد؟ / ¿No?</strong></p>
+                </div>
+
+                <h3>📌 ضمیر گمشده (صفحه ۱۰ – سوال ۳) - [اصلاح شده بر اساس متن کتاب]</h3>
+                <div class="exercise-answer">
+                    <p>لیست کتاب: <span class="spanish" style="font-size:0.95rem;">tú, él, ella, nosotros, nosotras, ellos, ustedes, vosotros, ellas, yo</span><br>
+                    ➡️ <strong>پاسخ صحیح و دقیق املایی:</strong> کلمه <strong>«él»</strong> در کتاب با علامت اکسنت نوشته شده و ضمیر فاعلی سوم شخص مفرد مذکر (او) است. ضمیر فاعلی که جایش در این لیست خالی است و نوشته نشده، ضمیر جمع مؤنث مخاطب یعنی <strong>«vosotras»</strong> می‌باشد.</p>
+                </div>
+
+                <h3>📌 ملیت‌ها (صفحه ۱۰ – سوال ۵)</h3>
+                <div class="exercise-answer">
+                    <p>Los habitantes de Brasil se llaman <strong>brasileños</strong>.<br>
+                    los de Colombia <strong>colombianos</strong><br>
+                    los de Estados Unidos <strong>estadounidenses</strong><br>
+                    y los de Japón <strong>japoneses</strong>.</p>
+                </div>
+
+                <h3>📌 formas de tratamiento (صفحه ۱۰ – سوال ۶)</h3>
+                <div class="exercise-answer">
+                    <p>Para hablar con amigos y familia usamos las formas <strong>tú / vosotros</strong> (informal), pero para personas mayores o formales usamos <strong>usted / ustedes</strong>.</p>
+                </div>
+            </div>
+
+            <!-- ========================= بخش 3: خلاصه درس + فهرست واژگان ========================= -->
+            <h2 id="section-3">📚 ۳. خلاصه درس & فهرست واژگان کلیدی</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>✨ نکات دستوری خلاصه</h3>
+                    <ul style="padding-right: 20px; margin-top: 10px;">
+                        <li>✔ فعل <strong>llamarse</strong> = خود را معرفی کردن (me llamo, te llamas...)</li>
+                        <li>✔ فعل <strong>ser</strong> = بودن / هویت و مبدأ (soy, eres, es, somos, sois, son)</li>
+                        <li>✔ فرم غیررسمی: <strong>tú</strong> + فعل دوم شخص مفرد ; <strong>vosotros</strong> (اسپانیا)</li>
+                        <li>✔ فرم رسمی: <strong>usted (Ud.)</strong> و <strong>ustedes (Uds.)</strong> + سوم شخص</li>
+                        <li>✔ <strong>Voseo</strong>: در برخی کشورها به جای tú از vos استفاده می‌شود (te llamás)</li>
+                        <li>✔ سوال از اسم: <strong>¿Cómo te llamas? / ¿Cómo se llama usted?</strong></li>
+                        <li>✔ سوال از فامیل: <strong>¿Cómo te apellidas?</strong> و هجی کردن: <strong>¿Cómo se escribe?</strong></li>
+                        <li>✔ دو فامیل: primero = پدر , segundo = مادر (فرهنگ اسپانیایی‌زبان)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📇 واژگان پایه (Vocabulario)</h3>
+                    <div class="vocab-list">
+                        <div class="vocab-item"><span class="sp-word">Hola</span><span class="fa-word">سلام</span></div>
+                        <div class="vocab-item"><span class="sp-word">Buenos días</span><span class="fa-word">صبح بخیر</span></div>
+                        <div class="vocab-item"><span class="sp-word">Buenas tardes</span><span class="fa-word">بعدازظهر بخیر</span></div>
+                        <div class="vocab-item"><span class="sp-word">¿Qué tal?</span><span class="fa-word">چطوری؟</span></div>
+                        <div class="vocab-item"><span class="sp-word">Me llamo...</span><span class="fa-word">نام من ... است</span></div>
+                        <div class="vocab-item"><span class="sp-word">¿Y tú?</span><span class="fa-word">و تو؟</span></div>
+                        <div class="vocab-item"><span class="sp-word">Señor / Sr.</span><span class="fa-word">آقا</span></div>
+                        <div class="vocab-item"><span class="sp-word">Señora / Sra.</span><span class="fa-word">خانم (متاهل)</span></div>
+                        <div class="vocab-item"><span class="sp-word">Señorita / Srta.</span><span class="fa-word">دوشیزه</span></div>
+                        <div class="vocab-item"><span class="sp-word">Apellido</span><span class="fa-word">نام خانوادگی</span></div>
+                        <div class="vocab-item"><span class="sp-word">Deletrear</span><span class="fa-word">هجی کردن</span></div>
+                        <div class="vocab-item"><span class="sp-word">¿De dónde eres?</span><span class="fa-word">اهل کجایی؟</span></div>
+                        <div class="vocab-item"><span class="sp-word">Soy de...</span><span class="fa-word">اهل ... هستم</span></div>
+                        <div class="vocab-item"><span class="sp-word">Nacionalidad</span><span class="fa-word">ملیت</span></div>
+                        <div class="vocab-item"><span class="sp-word">Encantado/a</span><span class="fa-word">خوشبختم</span></div>
+                        <div class="vocab-item"><span class="sp-word">Adiós / Hasta luego</span><span class="fa-word">خداحافظ / بعد می‌بینمت</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================= بخش 4: طراحی تمرینات اضافی ========================= -->
+            <h2 id="section-4">🧩 ۴. تمرینات اضافی برای تثبیت (با پاسخ تشریحی)</h2>
+            <div class="card">
+                <h3>📌 تمرین ۱ – جای خالی با llamarse یا ser</h3>
+                <div class="exercise-answer">
+                    <p>۱. Ella ______ (llamarse) Laura. → <strong>se llama</strong><br>
+                    ۲. Nosotros ______ (ser) españoles. → <strong>somos</strong><br>
+                    ۳. ¿Vosotros ______ (llamarse) Carlos y Luis? → <strong>os llamáis</strong><br>
+                    ۴. ...تد ______ (ser) el profesor Gómez. → <strong>es</strong><br>
+                    ۵. Yo ______ (ser) de Nicaragua. → <strong>soy</strong></p>
+                </div>
+                <h3>📌 تمرین ۲ – تبدیل به جملات رسمی (usted)</h3>
+                <div class="exercise-answer">
+                    <p>🔹 Tú eres Ana → <strong>Usted es Ana.</strong><br>
+                    🔹 ¿Cómo te llamas? → <strong>¿Cómo se llama usted?</strong><br>
+                    🔹 Vosotros sois mis amigos → (در آمریکای لاتین) <strong>Ustedes son mis amigos.</strong></p>
+                </div>
+                <h3>📌 تمرین ۳ – هجی کردن نام‌ها</h3>
+                <div class="exercise-answer">
+                    <p>🔹 Deletrea "LUCÍA": <strong>ele, u, ce, i, acento, a</strong><br>
+                    🔹 سوال: ¿Cómo se escribe "GARCÍA"? → <strong>ge, a, erre, ce, i, acento, a</strong></p>
+                </div>
+                <h3>📌 تمرین ۴ – تشخیص رسمی/غیررسمی</h3>
+                <div class="exercise-answer">
+                    <p>جمله: "Buenas noches, ¿cómo está usted?" → <strong>رسمی</strong><br>
+                    "Hola chicos, ¿qué tal?" → <strong>غیررسمی</strong><br>
+                    "Señora López, mucho gusto." → <strong>رسمی</strong></p>
+                </div>
+            </div>
+
+            <!-- ========================= بخش 5: تبدیل دیالوگ‌ها به مکالمه قابل اجرا در کلاس ========================= -->
+            <h2 id="section-5">💬 ۵. دیالوگ‌های کلاسی (تبدیل به مکالمه برای نقش‌بازی)</h2>
+            <div class="card">
+                <p><strong>🎭 مکالمه ۱ – غیررسمی (بین دو دانشجو)</strong></p>
+                <div class="dialogue-box">
+                    <div class="dialogue-line"><span class="spanish">A: ¡Hola! ¿Cómo te llamas?</span></div>
+                    <div class="dialogue-line"><span class="spanish">B: Me llamo Sara. ¿Y tú?</span></div>
+                    <div class="dialogue-line"><span class="spanish">A: Soy Diego. ¿De dónde eres?</span></div>
+                    <div class="dialogue-line"><span class="spanish">B: Soy de Colombia, ¿y tú?</span></div>
+                    <div class="dialogue-line"><span class="spanish">A: Yo soy de España. Mucho gusto.</span></div>
+                    <div class="dialogue-line"><span class="spanish">B: Encantada, Diego.</span></div>
+                    <p style="margin-top:10px;"><span class="persian">➡ نسخه فارسی: الف: سلام! اسم تو چیست؟ ب: اسم من سارا است. تو؟ الف: من دیه‌گو هستم. اهل کجایی؟ ب: اهل کلمبیا. الف: خوشبختم.</span></p>
+                </div>
+                
+                <p><strong>🎭 مکالمه ۲ – رسمی (دانشجو و استاد)</strong></p>
+                <div class="dialogue-box">
+                    <div class="dialogue-line"><span class="spanish">Estudiante: Buenos días, profesora. ¿Cómo se llama usted?</span></div>
+                    <div class="dialogue-line"><span class="spanish">Profesora: Me llamo Marta Sánchez. ¿Y usted, cómo se llama?</span></div>
+                    <div class="dialogue-line"><span class="spanish">Estudiante: Soy Carlos Ruiz. Mucho gusto.</span></div>
+                    <div class="dialogue-line"><span class="spanish">Profesora: Encantada, Carlos. ¿Puede deletrear su apellido?</span></div>
+                    <div class="dialogue-line"><span class="spanish">Estudiante: Claro: erre, u, i, zeta.</span></div>
+                </div>
+                
+                <p><strong>🎭 مکالمه ۳ – معرفی یک شخص دیگر (غیررسمی)</strong></p>
+                <div class="dialogue-box">
+                    <div class="dialogue-line"><span class="spanish">Lucía: Mira, este es mi amigo Pablo.</span></div>
+                    <div class="dialogue-line"><span class="spanish">Andrés: Hola Pablo, ¿qué tal? Yo soy Andrés.</span></div>
+                    <div class="dialogue-line"><span class="spanish">Pablo: Muy bien, gracias. ¿Tú eres el hermano de Lucía?</span></div>
+                    <div class="dialogue-line"><span class="spanish">Andrés: Sí, soy Andrés. Encantado.</span></div>
+                </div>
+                <p>✅ این دیالوگ‌ها را می‌توان در کلاس با تغییر نام و ملیت تمرین کرد.</p>
+            </div>
+
+            <!-- ========================= بخش 6: توضیح کامل قواعد دستوری ========================= -->
+            <h2 id="section-6">📐 ۶. دستور زبان کامل (Ser vs Llamarse, Tú/Vos/Usted, Voseo, رسمی/غیررسمی)</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🔹 تفاوت <span class="spanish">ser</span> و <span class="spanish">llamarse</span></h3>
+                    <p style="margin-top:8px;"><span class="spanish">Ser</span> → برای بیان هویت ذاتی، ملیت، مبدأ، شغل (Yo <strong>soy</strong> profesor). همیشگی/غیرموقت.<br>
+                    <span class="spanish">Llamarse</span> → صرفاً برای گفتن نام. معادل «اسم من ... است». در معرفی اولویت دارد: <strong>Me llamo Ana</strong> (نه Soy Ana هرچند هر دو صحیح است ولی llamarse مخصوص نام).<br>
+                    ❗️نکته: در پاسخ به ¿Cómo te llamas? بیشتر از llamarse استفاده می‌شود، اما در پاسخ به ¿Quién eres? می‌گوییم Soy Ana.</p>
+                </div>
+                <div class="card">
+                    <h3>🔹 تفاوت <span class="spanish">Tú / Vos / Usted</span></h3>
+                    <p style="margin-top:8px;">✅ <strong>Tú</strong> : غیررسمی، دوستانه (اسپانیا و بیشتر آمریکای لاتین).<br>
+                    ✅ <strong>Vos</strong> : معادل tú در آرژانتین، اروگوئه، پاراگوئه، السالوادور و... (voseo). صرف متفاوت: <em>vos tenés, vos hablás, vos te llamás</em>.<br>
+                    ✅ <strong>Usted (Ud.)</strong> : رسمی، احترام (سوم شخص مفرد). مثال: <em>¿Cómo se llama usted?</em><br>
+                    جمع: <strong>Vosotros</strong> (غیررسمی اسپانیا) / <strong>Ustedes</strong> (رسمی در اسپانیا و تنها شکل جمع در آمریکای لاتین).</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔹 صرف زمان حال (Presente) دو فعل کلیدی</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ضمیر فاعلی</th>
+                            <th>فعل نامیده شدن (Llamarse)</th>
+                            <th>فعل بودن (Ser)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>yo (من)</td><td><span class="spanish">me llamo</span></td><td><span class="spanish">soy</span></td></tr>
+                        <tr><td>tú (تو - غیررسمی)</td><td><span class="spanish">te llamas</span></td><td><span class="spanish">eres</span></td></tr>
+                        <tr><td>vos (تو - Voseo)</td><td><span class="spanish">te llamás</span></td><td><span class="spanish">sos</span></td></tr>
+                        <tr><td>él/ella/Ud. (او/شما رسمی)</td><td><span class="spanish">se llama</span></td><td><span class="spanish">es</span></td></tr>
+                        <tr><td>nosotros/as (ما)</td><td><span class="spanish">nos llamamos</span></td><td><span class="spanish">somos</span></td></tr>
+                        <tr><td>vosotros/as (شما جمع - غیررسمی)</td><td><span class="spanish">os llamáis</span></td><td><span class="spanish">sois</span></td></tr>
+                        <tr><td>ellos/ellas/Uds. (ایشان/شما جمع)</td><td><span class="spanish">se llaman</span></td><td><span class="spanish">son</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>🔹 Saludos y despedidas (جدول فرمال/اینفرمال)</h3>
+                <p><strong>غیررسمی:</strong> ¡Hola! ¿Qué tal? / ¿Cómo estás? / ¡Adiós! / Hasta luego.<br>
+                <strong>رسمی:</strong> Buenos días/tardes/noches / ¿Cómo está usted? / Mucho gusto / Encantado de conocerله.</p>
+                <p>📌 معرفی دیگران: <strong>Mira, este es... (inf)</strong> / <strong>Mire, le presento a... (frm)</strong></p>
+            </div>
+
+            <!-- ========================= بخش 7: منابع و پاسخ خودارزیابی ========================= -->
+            <h2 id="section-7">📌 ۷. Reflexión (پاسخ سوال ۷ صفحه ۱۰)</h2>
+            <div class="card">
+                <p>🔹 <strong>De esta unidad lo más difícil de aprender es:</strong> (پیشنهاد پاسخ) – La diferencia entre "tú", "vos" و "usted" además de la conjugación de "vosotros" para los que aprenden fuera de España. También el uso de dos apellidos puede ser nuevo.<br>
+                🔹 <strong>lo más fácil es:</strong> Los saludos básicos y el verbo "llamarse" porque es muy parecido en otros idiomas.</p>
+                <p style="margin-top:10px;">✨ هر زبان‌آموز می‌تواند جواب شخصی خود را بنویسد.</p>
+            </div>
+
+            <footer>
+                🌟 پورتال جامع تحلیل کتاب Prisma A1 (نسخه توسعه‌یافته پریمیوم) – تمام تمرین‌ها، ترجمه، واژگان، دیالوگ و دستور زبان.<br>
+                طراحی شده برای یادگیری مؤثر اسپانیایی | مناسب برای خودخوان و پلتفرم‌های کلاسی مدرن
+            </footer>
+        </main>
+    </div>
+
+    <!-- اسکریپت مدیریت قالب تاریک/روشن هوشمند -->
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        
+        // بررسی انتخاب قبلی کاربر در localStorage
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        updateToggleButton(currentTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                theme = 'light';
+            } else {
+                theme = 'dark';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            updateToggleButton(theme);
+        });
+
+        function updateToggleButton(theme) {
+            themeToggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+    </script>
+</body>
+</html>
